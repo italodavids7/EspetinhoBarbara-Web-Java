@@ -1,0 +1,117 @@
+.login-main {
+  min-height: calc(100vh - 112px);
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: 60px;
+  align-items: center;
+  padding: 24px 50px;
+}
+
+.login-ilustracao {
+  min-height: 520px;
+  border: 1px dashed var(--cor-borda-forte);
+  border-radius: 8px;
+  background: #e8edf5;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
+.login-card {
+  padding: 24px;
+}
+
+.kpi-numero {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+
+.atalho-modulo {
+  display: grid;
+  gap: 12px;
+}
+
+.icone-placeholder {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed var(--cor-borda-forte);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--cor-texto-secundario);
+  background: #eef2f7;
+}
+
+.tabela-scroll {
+  overflow-x: auto;
+}
+
+.linha-selecionada {
+  background: #eef2f8;
+}
+
+.link-acao {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.painel-observacao {
+  border: 1px dashed var(--cor-borda-forte);
+  border-radius: 6px;
+  background: #f6f8fc;
+  padding: 10px 12px;
+}
+
+.input-erro {
+  border-width: 2px;
+}
+
+.campo-inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.campo-inline button {
+  min-width: 42px;
+}
+
+.texto-direita {
+  text-align: right;
+}
+
+.status-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.status-opcoes label {
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-opcoes input[type="radio"] {
+  width: auto;
+}
+
+.login-identidade-titulo {
+  font-size: 2rem;
+}
+
+.input-marcacao-auto {
+  width: auto;
+}
+
+.resumo-total-pedido {
+  font-size: 1.3rem;
+}
+
+.bloco-borda-inferior-padrao {
+  border-bottom: 1px solid var(--cor-borda);
+}

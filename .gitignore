@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+.nb-gradle/
+nbproject/private/
+.DS_Store
+*.iml
+*.log
+dados/

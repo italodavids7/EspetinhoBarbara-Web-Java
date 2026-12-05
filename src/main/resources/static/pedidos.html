@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <div class="topo-info"><span data-data-atual class="texto-pequeno"></span><span class="usuario-box">Usuário: <strong data-usuario-logado></strong></span><button id="btn-sair">Sair</button></div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral">
+      <p class="nav-titulo">NAVEGAÇÃO</p>
+      <nav class="menu-lateral">
+        <a class="" href="menu.html">Menu principal</a>
+        <a class="" href="clientes.html">Clientes</a>
+        <a class="" href="produtos.html">Produtos</a>
+        <a class="ativo" href="pedidos.html">▸ Pedidos</a>
+        <a class="" href="entregas.html">Entregas</a>
+      </nav>
+    </aside>
+    <main class="conteudo">
+  <section class="linha-acoes linha-acoes-espaco-entre alinhar-itens-final">
+    <div>
+      <p class="texto-pequeno">Início / Pedidos / Novo pedido</p>
+      <h2 id="titulo-pedido">Novo pedido — Nº #0001</h2>
+      <p class="texto-pequeno">Selecione o cliente, adicione os itens e confira o resumo antes de finalizar.</p>
+    </div>
+    <button id="btn-historico-pedidos" class="btn-secundario">Ver pedidos registrados</button>
+  </section>
+
+  <section class="grid-12 margem-topo-14">
+    <div class="col-8 bloco-grid-gap-16">
+      <article class="cartao">
+        <div class="cartao-titulo"><h3>1. Cliente</h3></div>
+        <div class="cartao-corpo">
+          <div class="form-linha-3">
+            <div><label for="cliente-pedido">Cliente *</label><select id="cliente-pedido"></select><small id="erro-cliente-pedido" class="oculto">[!] Selecione um cliente para o pedido.</small></div>
+            <div><label for="telefone-cliente-pedido">Telefone</label><input id="telefone-cliente-pedido" disabled type="text"></div>
+            <div class="bloco-flex-alinhado-final"><button type="button" id="btn-ir-clientes" class="btn-secundario">+ Cliente</button></div>
+          </div>
+          <div class="form-linha"><label for="endereco-pedido">Endereço de entrega</label><input id="endereco-pedido" disabled type="text"></div>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <div class="cartao-titulo"><h3>2. Itens do pedido</h3><span id="contador-itens" class="texto-pequeno">0 itens</span></div>
+        <div class="cartao-corpo form-linha-3">
+          <div><label for="produto-item">Produto *</label><select id="produto-item"></select><small id="erro-produto-item" class="oculto">[!] Selecione um produto.</small></div>
+          <div><label for="preco-produto-item">Preço unit.</label><input id="preco-produto-item" disabled type="text" value="R$ 0,00"></div>
+          <div><label for="quantidade-item">Quantidade *</label>
+            <div class="campo-inline"><button type="button" id="btn-qtd-menos">−</button><input id="quantidade-item" type="number" min="1" value="1"><button type="button" id="btn-qtd-mais">+</button><button id="btn-adicionar-item" type="button" class="btn-principal">Adicionar item</button></div>
+            <small id="erro-quantidade-item" class="oculto">[!] Quantidade deve ser inteira e maior que zero.</small>
+          </div>
+        </div>
+        <div class="tabela-scroll"><table>
+          <thead><tr><th>#</th><th>Produto</th><th>Categoria</th><th class="texto-direita">Preço unit. (R$)</th><th class="texto-direita">Qtd.</th><th class="texto-direita">Subtotal item (R$)</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-itens-pedido"></tbody>
+        </table></div>
+        <p id="mensagem-vazia-itens" class="cartao-corpo texto-pequeno oculto">Nenhum item adicionado. Selecione um produto e a quantidade e clique em Adicionar item.</p>
+      </article>
+    </div>
+
+    <aside class="cartao col-4">
+      <div class="cartao-titulo"><h3>3. Resumo do pedido</h3></div>
+      <div class="cartao-corpo">
+        <div class="form-linha">
+          <div class="linha-acoes linha-acoes-espaco-entre"><span>Cliente</span><span id="resumo-cliente" class="texto-pequeno">-</span></div>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span>Quantidade de itens</span><span id="resumo-qtd-itens">0</span></div>
+          <hr>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span>Subtotal</span><span id="resumo-subtotal">R$ 0,00</span></div>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span>Desconto</span><span id="resumo-desconto">- R$ 0,00</span></div>
+          <div class="painel-observacao">Regra de desconto: pedidos com total a partir de R$ 100,00 recebem desconto automático; abaixo disso, o desconto é R$ 0,00.</div>
+          <div id="info-desconto-aplicado" class="alerta oculto">[i] Desconto aplicado: o pedido atingiu R$ 100,00.</div>
+          <div id="info-desconto-faltante" class="alerta">[i] Faltam R$ 100,00 para este pedido ganhar desconto.</div>
+          <hr>
+          <div class="linha-acoes linha-acoes-espaco-entre resumo-total-pedido"><strong>Total</strong><strong id="resumo-total">R$ 0,00</strong></div>
+        </div>
+
+        <div class="form-linha"><label for="status-pedido">Status do pedido</label><select id="status-pedido"><option>Aberto</option><option>Em preparo</option><option>Finalizado</option><option>Cancelado</option></select></div>
+        <label><input id="gerar-entrega" type="checkbox" class="input-marcacao-auto"> Gerar entrega para este pedido</label>
+        <button id="btn-finalizar-pedido" class="btn-principal" type="button">Finalizar pedido</button>
+        <div class="linha-acoes"><button id="btn-limpar-itens" class="btn-secundario" type="button">Limpar itens</button><button id="btn-cancelar-pedido" class="btn-secundario" type="button">Cancelar pedido</button></div>
+      </div>
+    </aside>
+  </section>
+</main>
+  </div>
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

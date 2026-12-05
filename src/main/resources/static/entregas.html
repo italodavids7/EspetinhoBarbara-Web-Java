@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entregas - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <div class="topo-info"><span data-data-atual class="texto-pequeno"></span><span class="usuario-box">Usuário: <strong data-usuario-logado></strong></span><button id="btn-sair">Sair</button></div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral">
+      <p class="nav-titulo">NAVEGAÇÃO</p>
+      <nav class="menu-lateral">
+        <a class="" href="menu.html">Menu principal</a>
+        <a class="" href="clientes.html">Clientes</a>
+        <a class="" href="produtos.html">Produtos</a>
+        <a class="" href="pedidos.html">Pedidos</a>
+        <a class="ativo" href="entregas.html">▸ Entregas</a>
+      </nav>
+    </aside>
+    <main class="conteudo">
+  <section>
+    <p class="texto-pequeno">Início / Entregas</p>
+    <h2>Entregas</h2>
+    <p class="texto-pequeno">Acompanhe os pedidos que serão entregues e atualize a situação de cada entrega.</p>
+  </section>
+
+  <section class="grid-4 margem-topo-14">
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Pendentes</p><p class="kpi-numero" id="cont-pendente">0</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Em rota</p><p class="kpi-numero" id="cont-rota">0</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Entregues hoje</p><p class="kpi-numero" id="cont-entregue">0</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Canceladas</p><p class="kpi-numero" id="cont-cancelada">0</p></article>
+  </section>
+
+  <section class="grid-12 margem-topo-16">
+    <article class="cartao col-8">
+      <div class="cartao-titulo"><h3>Pedidos para entrega</h3><span id="contador-entregas" class="texto-pequeno"></span></div>
+      <div class="cartao-corpo linha-acoes">
+        <input id="busca-entrega" type="text" placeholder="Buscar por nº do pedido, cliente ou endereço">
+        <select id="filtro-situacao"><option>Todas</option><option>Pendente</option><option>Em rota</option><option>Entregue</option><option>Cancelada</option></select>
+        <button id="btn-filtrar-entregas" class="btn-principal">Filtrar</button>
+        <button id="btn-atualizar-lista" class="btn-secundario">↻ Atualizar</button>
+      </div>
+      <div class="tabela-scroll"><table>
+        <thead><tr><th>Entrega</th><th>Pedido</th><th>Cliente</th><th>Endereço</th><th class="texto-direita">Total (R$)</th><th>Situação</th></tr></thead>
+        <tbody id="tabela-entregas"></tbody>
+      </table></div>
+      <p id="mensagem-vazia-entregas" class="cartao-corpo texto-pequeno oculto">Nenhuma entrega registrada. As entregas aparecem aqui quando um pedido é finalizado com a opção Gerar entrega.</p>
+    </article>
+
+    <aside id="painel-detalhe" class="cartao col-4">
+      <div class="cartao-titulo"><h3 id="titulo-detalhe-entrega">Detalhes da entrega</h3></div>
+      <div class="cartao-corpo bloco-borda-inferior-padrao">
+        <p id="subtitulo-detalhe-entrega" class="texto-pequeno">Selecione uma entrega na lista</p>
+        <div class="form-linha margem-topo-10">
+          <div class="linha-acoes linha-acoes-espaco-entre"><span class="texto-pequeno">Cliente</span><span id="detalhe-cliente">-</span></div>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span class="texto-pequeno">Telefone</span><span id="detalhe-telefone">-</span></div>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span class="texto-pequeno">Status do pedido</span><span id="detalhe-status-pedido">-</span></div>
+          <div class="linha-acoes linha-acoes-espaco-entre"><span class="texto-pequeno">Total do pedido</span><span id="detalhe-total-pedido">-</span></div>
+          <div><span class="texto-pequeno">Itens</span><p id="detalhe-itens">-</p></div>
+        </div>
+      </div>
+      <form class="cartao-corpo" novalidate>
+        <div class="form-linha"><label for="endereco-entrega">Endereço de entrega *</label><textarea id="endereco-entrega" rows="2"></textarea></div>
+        <div class="form-linha"><span>Situação da entrega *</span>
+          <div class="status-opcoes">
+            <label><input type="radio" name="situacao-entrega" value="Pendente">Pendente</label>
+            <label><input type="radio" name="situacao-entrega" value="Em rota">Em rota</label>
+            <label><input type="radio" name="situacao-entrega" value="Entregue">Entregue</label>
+            <label><input type="radio" name="situacao-entrega" value="Cancelada">Cancelada</label>
+          </div>
+        </div>
+        <button id="btn-salvar-situacao" class="btn-principal" type="button">Atualizar situação</button>
+        <button id="btn-fechar-detalhe" class="btn-secundario" type="button">Fechar detalhes</button>
+      </form>
+    </aside>
+  </section>
+</main>
+  </div>
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/entregas.js"></script>
+</body>
+</html>

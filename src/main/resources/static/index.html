@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <small>Sistema de Gestão</small>
+  </header>
+
+  <main class="login-main">
+    <section class="login-ilustracao" aria-label="Área visual da tela de login">
+      <div>
+        <p class="login-identidade-titulo">Imagem / Identidade visual</p>
+        <p class="texto-pequeno">(espaço para foto do estabelecimento)</p>
+      </div>
+    </section>
+
+    <section class="cartao login-card">
+      <h2>Acesso ao sistema</h2>
+      <p class="texto-pequeno">Informe seu usuário e senha para entrar.</p>
+      <div id="alerta-login" class="alerta erro oculto" role="alert">Usuário ou senha inválidos. Verifique os dados e tente novamente.</div>
+
+      <form id="form-login" class="form-linha" novalidate>
+        <div>
+          <label for="usuario">Usuário (login) *</label>
+          <input id="usuario" name="usuario" type="text" placeholder="Digite seu usuário">
+          <small id="erro-usuario" class="oculto">[!] Informe o usuário.</small>
+        </div>
+
+        <div>
+          <label for="senha">Senha *</label>
+          <div class="campo-inline">
+            <input id="senha" name="senha" type="password" placeholder="••••••••">
+            <button id="mostrar-senha" type="button">Mostrar</button>
+          </div>
+          <small id="erro-senha" class="oculto">[!] Informe a senha.</small>
+        </div>
+
+        <div class="linha-acoes linha-acoes-espaco-entre alinhar-itens-centro">
+          <label><input id="lembrar-usuario" type="checkbox" class="input-marcacao-auto"> Lembrar usuário</label>
+          <a href="#" aria-disabled="true">Esqueci minha senha</a>
+        </div>
+
+        <button class="btn-principal" type="submit">Entrar</button>
+        <button id="limpar-login" class="btn-secundario" type="button">Limpar campos</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

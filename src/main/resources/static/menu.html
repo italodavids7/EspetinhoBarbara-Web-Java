@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu principal - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <div class="topo-info"><span data-data-atual class="texto-pequeno"></span><span class="usuario-box">Usuário: <strong data-usuario-logado></strong></span><button id="btn-sair">Sair</button></div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral">
+      <p class="nav-titulo">NAVEGAÇÃO</p>
+      <nav class="menu-lateral">
+        <a class="ativo" href="menu.html">▸ Menu principal</a>
+        <a class="" href="clientes.html">Clientes</a>
+        <a class="" href="produtos.html">Produtos</a>
+        <a class="" href="pedidos.html">Pedidos</a>
+        <a class="" href="entregas.html">Entregas</a>
+      </nav>
+    </aside>
+    <main class="conteudo">
+  <section>
+    <p class="texto-pequeno">Início / Menu principal</p>
+    <h2>Olá, admin! Resumo do dia</h2>
+    <p class="texto-pequeno">Visão geral das operações de hoje e acesso rápido aos módulos.</p>
+  </section>
+
+  <section class="grid-4 margem-topo-16">
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Pedidos hoje</p><p id="kpi-pedidos" class="kpi-numero">0</p><p class="texto-pequeno">Total de pedidos registrados</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Faturamento do dia</p><p id="kpi-faturamento" class="kpi-numero">R$ 0,00</p><p class="texto-pequeno">Soma dos totais (já com desconto)</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Entregas pendentes</p><p id="kpi-entregas" class="kpi-numero">0</p><p class="texto-pequeno">Aguardando saída ou em rota</p></article>
+    <article class="cartao cartao-corpo"><p class="texto-pequeno">Pedidos com desconto</p><p id="kpi-desconto" class="kpi-numero">0</p><p class="texto-pequeno">Total a partir de R$ 100,00</p></article>
+  </section>
+
+  <section class="margem-topo-26">
+    <h3>Atalhos para os módulos</h3>
+    <div class="grid-4 margem-topo-10">
+      <article class="cartao cartao-corpo atalho-modulo"><div class="icone-placeholder">ícone</div><h3>Clientes</h3><p class="texto-pequeno">Cadastrar, editar e consultar clientes (nome, telefone, endereço).</p><button id="atalho-clientes" class="btn-principal">Abrir Clientes</button></article>
+      <article class="cartao cartao-corpo atalho-modulo"><div class="icone-placeholder">ícone</div><h3>Produtos</h3><p class="texto-pequeno">Gerenciar cardápio de espetinhos e bebidas (nome, preço, categoria).</p><button id="atalho-produtos" class="btn-principal">Abrir Produtos</button></article>
+      <article class="cartao cartao-corpo atalho-modulo"><div class="icone-placeholder">ícone</div><h3>Pedidos</h3><p class="texto-pequeno">Registrar pedidos com itens, quantidade, subtotal, desconto e total.</p><button id="atalho-pedidos" class="btn-principal">Novo pedido</button></article>
+      <article class="cartao cartao-corpo atalho-modulo"><div class="icone-placeholder">ícone</div><h3>Entregas</h3><p class="texto-pequeno">Acompanhar pedidos para entrega e atualizar a situação.</p><button id="atalho-entregas" class="btn-principal">Abrir Entregas</button></article>
+    </div>
+  </section>
+
+  <section class="cartao margem-topo-24">
+    <div class="cartao-titulo"><h3>Últimos pedidos do dia</h3><a href="pedidos.html">Ver todos os pedidos</a></div>
+    <div class="tabela-scroll">
+      <table>
+        <thead><tr><th>Nº</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th><th>Horário</th></tr></thead>
+        <tbody id="corpo-ultimos-pedidos"></tbody>
+      </table>
+    </div>
+    <p id="vazio-pedidos" class="cartao-corpo texto-pequeno oculto">Nenhum pedido registrado hoje. Clique em Novo pedido para começar.</p>
+  </section>
+</main>
+  </div>
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <div class="topo-info"><span data-data-atual class="texto-pequeno"></span><span class="usuario-box">Usuário: <strong data-usuario-logado></strong></span><button id="btn-sair">Sair</button></div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral">
+      <p class="nav-titulo">NAVEGAÇÃO</p>
+      <nav class="menu-lateral">
+        <a class="" href="menu.html">Menu principal</a>
+        <a class="" href="clientes.html">Clientes</a>
+        <a class="ativo" href="produtos.html">▸ Produtos</a>
+        <a class="" href="pedidos.html">Pedidos</a>
+        <a class="" href="entregas.html">Entregas</a>
+      </nav>
+    </aside>
+    <main class="conteudo">
+  <section class="linha-acoes linha-acoes-espaco-entre alinhar-itens-final">
+    <div>
+      <p class="texto-pequeno">Início / Produtos</p>
+      <h2>Produtos</h2>
+      <p class="texto-pequeno">Mantenha o cardápio de espetinhos, bebidas e acompanhamentos com seus preços.</p>
+    </div>
+    <button id="btn-novo-produto" class="btn-principal">+ Novo produto</button>
+  </section>
+
+  <div id="alerta-produtos" class="alerta oculto" role="alert"></div>
+
+  <section class="grid-12 margem-topo-14">
+    <article class="cartao col-7">
+      <div class="cartao-titulo"><h3>Lista de produtos</h3><span id="contador-produtos" class="texto-pequeno"></span></div>
+      <div class="cartao-corpo linha-acoes">
+        <input id="busca-produto" type="text" placeholder="Buscar por nome do produto">
+        <select id="filtro-categoria">
+          <option>Todas</option>
+          <option>Espetinho</option>
+          <option>Bebida</option>
+          <option>Acompanhamento</option>
+          <option>Outros</option>
+        </select>
+        <button id="btn-filtrar-produto" class="btn-principal">Filtrar</button>
+      </div>
+      <div class="tabela-scroll">
+        <table>
+          <thead><tr><th>Cód.</th><th>Nome ↕</th><th>Categoria</th><th class="texto-direita">Preço (R$) ↕</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-produtos"></tbody>
+        </table>
+      </div>
+      <div class="cartao-corpo">
+        <p id="mensagem-vazia-produtos" class="texto-pequeno oculto">Nenhum produto cadastrado. Cadastre itens do cardápio para usá-los nos pedidos.</p>
+        <p id="mensagem-sem-resultado-produtos" class="texto-pequeno oculto">Nenhum produto encontrado nesta categoria.</p>
+      </div>
+    </article>
+
+    <article class="cartao col-5">
+      <div class="cartao-titulo"><h3 id="titulo-form-produto">Cadastro de produto</h3></div>
+      <form class="cartao-corpo" novalidate>
+        <div class="form-linha"><label for="codigo-produto">Código</label><input id="codigo-produto" type="text" disabled value="(automático)"></div>
+        <div class="form-linha"><label for="nome-produto">Nome do produto *</label><input id="nome-produto" type="text" placeholder="Nome do produto"><small id="erro-nome-produto" class="oculto">[!] O nome do produto é obrigatório.</small></div>
+        <div class="form-linha-2">
+          <div><label for="preco-produto">Preço (R$) *</label><input id="preco-produto" type="text" placeholder="0,00"><small id="erro-preco-produto" class="oculto">[!] Informe um preço maior que zero.</small></div>
+          <div><label for="categoria-produto">Categoria *</label><select id="categoria-produto"><option value="">Selecione</option><option>Espetinho</option><option>Bebida</option><option>Acompanhamento</option><option>Outros</option></select><small id="erro-categoria-produto" class="oculto">[!] Selecione uma categoria.</small></div>
+        </div>
+        <div class="linha-acoes"><button type="button" id="btn-salvar-produto" class="btn-principal">Salvar alterações</button><button type="button" id="btn-cancelar-produto" class="btn-secundario">Cancelar</button><button type="button" id="btn-excluir-produto" class="btn-secundario">Excluir</button></div>
+      </form>
+    </article>
+  </section>
+</main>
+  </div>
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/produtos.js"></script>
+</body>
+</html>

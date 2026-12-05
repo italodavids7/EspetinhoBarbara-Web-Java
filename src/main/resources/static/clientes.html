@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes - Espetinho Barbara</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="marca"><div class="logo">Logo</div><h1>Espetinho Barbara</h1></div>
+    <div class="topo-info"><span data-data-atual class="texto-pequeno"></span><span class="usuario-box">Usuário: <strong data-usuario-logado></strong></span><button id="btn-sair">Sair</button></div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral">
+      <p class="nav-titulo">NAVEGAÇÃO</p>
+      <nav class="menu-lateral">
+        <a class="" href="menu.html">Menu principal</a>
+        <a class="ativo" href="clientes.html">▸ Clientes</a>
+        <a class="" href="produtos.html">Produtos</a>
+        <a class="" href="pedidos.html">Pedidos</a>
+        <a class="" href="entregas.html">Entregas</a>
+      </nav>
+    </aside>
+    <main class="conteudo">
+  <section class="linha-acoes linha-acoes-espaco-entre alinhar-itens-final">
+    <div>
+      <p class="texto-pequeno">Início / Clientes</p>
+      <h2>Clientes</h2>
+      <p class="texto-pequeno">Cadastre e mantenha os dados dos clientes usados nos pedidos e entregas.</p>
+    </div>
+    <button id="btn-novo-cliente" class="btn-principal">+ Novo cliente</button>
+  </section>
+
+  <div id="alerta-clientes" class="alerta oculto" role="alert"></div>
+
+  <section class="grid-12 margem-topo-14">
+    <article class="cartao col-7">
+      <div class="cartao-titulo"><h3>Lista de clientes</h3><span id="contador-clientes" class="texto-pequeno"></span></div>
+      <div class="cartao-corpo">
+        <div class="linha-acoes">
+          <input id="busca-cliente" type="text" placeholder="Buscar por nome ou telefone">
+          <button id="btn-buscar-cliente" class="btn-principal">Buscar</button>
+          <button id="btn-limpar-busca" class="btn-secundario">Limpar</button>
+        </div>
+      </div>
+      <div class="tabela-scroll">
+        <table>
+          <thead><tr><th>Cód.</th><th>Nome ↕</th><th>Telefone</th><th>Endereço</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-clientes"></tbody>
+        </table>
+      </div>
+      <div class="cartao-corpo">
+        <p id="mensagem-vazia-clientes" class="texto-pequeno oculto">Nenhum cliente cadastrado. Use o formulário ao lado para cadastrar o primeiro.</p>
+        <p id="mensagem-sem-resultado-clientes" class="texto-pequeno oculto">Nenhum cliente encontrado para a busca informada.</p>
+      </div>
+    </article>
+
+    <article class="cartao col-5">
+      <div class="cartao-titulo"><h3 id="titulo-form-cliente">Cadastro de cliente</h3></div>
+      <form class="cartao-corpo" novalidate>
+        <div class="form-linha"><label for="codigo-cliente">Código</label><input id="codigo-cliente" type="text" disabled value="(automático)"></div>
+        <div class="form-linha"><label for="nome-cliente">Nome *</label><input id="nome-cliente" type="text" placeholder="Nome completo do cliente"><small id="erro-nome-cliente" class="oculto">[!] O nome do cliente é obrigatório.</small></div>
+        <div class="form-linha"><label for="telefone-cliente">Telefone *</label><input id="telefone-cliente" type="text" placeholder="(00) 00000-0000"><small id="erro-telefone-cliente" class="oculto">[!] Informe um telefone válido com DDD (somente números, 10 ou 11 dígitos).</small></div>
+        <div class="form-linha"><label for="endereco-cliente">Endereço *</label><textarea id="endereco-cliente" rows="3" placeholder="Rua, número, bairro e complemento"></textarea><small id="erro-endereco-cliente" class="oculto">[!] O endereço é obrigatório para pedidos com entrega.</small></div>
+        <div class="linha-acoes"><button type="button" id="btn-salvar-cliente" class="btn-principal">Salvar</button><button type="button" id="btn-limpar-cliente" class="btn-secundario">Limpar</button><button type="button" id="btn-excluir-cliente" class="btn-secundario">Excluir</button></div>
+      </form>
+    </article>
+  </section>
+</main>
+  </div>
+  <footer class="rodape"><span>© 2026 Espetinho Barbara</span><span>Projeto Integrador - Senac</span></footer>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/clientes.js"></script>
+</body>
+</html>
